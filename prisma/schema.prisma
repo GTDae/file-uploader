@@ -1,0 +1,77 @@
+// The whole database, readable in one place.
+//
+//   User 1 ───< Folder 1 ───< File        a user has folders, a folder has files
+//   User 1 ───< File                      a file may also sit outside any folder
+//   Folder 1 ───< ShareLink               a folder can be shared by link, for a while
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String   @db.VarChar(80)
+  // A bcrypt hash. The password itself is never stored.
+  passwordHash String
+  createdAt    DateTime @default(now())
+  folders      Folder[]
+  files        File[]
+}
+
+// The shape the Prisma session store library expects.
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
+
+model Folder {
+  id        Int         @id @default(autoincrement())
+  name      String      @db.VarChar(80)
+  createdAt DateTime    @default(now())
+  owner     User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId   Int
+  files     File[]
+  shares    ShareLink[]
+
+  // One user cannot have two folders with the same name.
+  @@unique([ownerId, name])
+}
+
+model File {
+  id         Int      @id @default(autoincrement())
+  // The name the user gave it. Only ever shown, never used as a path.
+  name       String   @db.VarChar(200)
+  // Where the bytes are: a key the app made up, in whichever store is in use.
+  storageKey String   @unique
+  // The file's address when the store is a cloud service. Empty on disk.
+  url        String?
+  size       Int
+  mimeType   String   @db.VarChar(120)
+  uploadedAt DateTime @default(now())
+  owner      User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId    Int
+  folder     Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  folderId   Int?
+
+  @@index([ownerId])
+  @@index([folderId])
+}
+
+model ShareLink {
+  // A random UUID. It is the secret in the link, so it must not be guessable.
+  id        String   @id @default(uuid())
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  folder    Folder   @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  folderId  Int
+
+  @@index([folderId])
+}
