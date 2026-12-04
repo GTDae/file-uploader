@@ -1,0 +1,11 @@
+<%# The upload form. enctype is what lets a form carry a file. %>
+<form method="POST" action="/files" enctype="multipart/form-data" class="form upload">
+  <% if (locals.folderId) { %><input type="hidden" name="folderId" value="<%= folderId %>"><% } %>
+  <div class="field">
+    <label for="file">Upload a file<%= locals.folderName ? ' to ' + folderName : '' %></label>
+    <input id="file" name="file" type="file" required aria-describedby="fileHint"
+      accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.md,.csv,.json,.zip,.docx,.xlsx,.pptx">
+    <p class="hint" id="fileHint">Up to 5 MB. Images, PDFs, text, spreadsheets, documents and zip files.</p>
+  </div>
+  <p class="actions"><button type="submit">Upload</button></p>
+</form>
