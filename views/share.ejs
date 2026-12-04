@@ -1,0 +1,9 @@
+<%- include('partials/top') %>
+    <h1><%= share.folder.name %></h1>
+    <p class="lede">A shared folder. This link works until <time datetime="<%= share.expiresAt.toISOString() %>"><%= formatDate(share.expiresAt) %></time>.</p>
+    <% if (files.length === 0) { %>
+      <p class="empty">This folder is empty.</p>
+    <% } else { %>
+      <%- include('partials/fileTable', { files, shareId: share.id }) %>
+    <% } %>
+<%- include('partials/bottom') %>
