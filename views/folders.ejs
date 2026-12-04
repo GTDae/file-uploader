@@ -1,0 +1,37 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <%- include('partials/errors') %>
+
+    <section aria-labelledby="foldersHeading">
+      <h2 id="foldersHeading">Folders</h2>
+      <% if (folders.length === 0) { %>
+        <p class="empty">No folders yet.</p>
+      <% } else { %>
+        <ul class="cards">
+          <% folders.forEach((folder) => { %>
+            <li class="card">
+              <h3><a href="/folders/<%= folder.id %>"><%= folder.name %></a></h3>
+              <p class="meta"><%= folder._count.files %> <%= folder._count.files === 1 ? 'file' : 'files' %></p>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+      <form method="POST" action="/folders" class="form inline">
+        <div class="field">
+          <label for="name">New folder</label>
+          <input id="name" name="name" type="text" required maxlength="80" value="<%= values.name ?? '' %>">
+        </div>
+        <button type="submit">Create folder</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="looseHeading">
+      <h2 id="looseHeading">Files not in a folder</h2>
+      <% if (looseFiles.length === 0) { %>
+        <p class="empty">None.</p>
+      <% } else { %>
+        <%- include('partials/fileTable', { files: looseFiles }) %>
+      <% } %>
+      <%- include('partials/upload') %>
+    </section>
+<%- include('partials/bottom') %>

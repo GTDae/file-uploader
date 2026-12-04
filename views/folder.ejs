@@ -1,0 +1,48 @@
+<%- include('partials/top') %>
+    <p class="crumbs"><a href="/folders">My files</a> / <%= folder.name %></p>
+    <h1><%= folder.name %></h1>
+    <%- include('partials/errors') %>
+    <p class="actions">
+      <a class="button secondary" href="/folders/<%= folder.id %>/edit">Rename folder</a>
+      <a class="button danger" href="/folders/<%= folder.id %>/delete">Delete folder</a>
+    </p>
+
+    <section aria-labelledby="filesHeading">
+      <h2 id="filesHeading">Files</h2>
+      <% if (files.length === 0) { %>
+        <p class="empty">This folder is empty.</p>
+      <% } else { %>
+        <%- include('partials/fileTable', { files }) %>
+      <% } %>
+      <%- include('partials/upload', { folderId: folder.id, folderName: folder.name }) %>
+    </section>
+
+    <section aria-labelledby="shareHeading">
+      <h2 id="shareHeading">Share this folder</h2>
+      <p class="hint">Anyone with the link can see and download the files in this folder, without an account, until the link expires.</p>
+      <% if (shares.length > 0) { %>
+        <ul class="shares">
+          <% shares.forEach((share) => { %>
+            <li>
+              <a class="share-link" href="/share/<%= share.id %>"><%= origin %>/share/<%= share.id %></a>
+              <span class="meta">Works until <time datetime="<%= share.expiresAt.toISOString() %>"><%= formatDate(share.expiresAt) %></time></span>
+              <form method="POST" action="/folders/<%= folder.id %>/share/<%= share.id %>/delete">
+                <button type="submit" class="danger" aria-label="Stop sharing with the link that works until <%= formatDate(share.expiresAt) %>">Stop sharing</button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+      <form method="POST" action="/folders/<%= folder.id %>/share" class="form inline">
+        <div class="field">
+          <label for="duration">Link works for</label>
+          <select id="duration" name="duration" required>
+            <% durations.forEach((duration) => { %>
+              <option value="<%= duration %>"><%= duration.replace('d', duration === '1d' ? ' day' : ' days') %></option>
+            <% }) %>
+          </select>
+        </div>
+        <button type="submit">Create share link</button>
+      </form>
+    </section>
+<%- include('partials/bottom') %>

@@ -1,0 +1,14 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <%- include('partials/errors') %>
+    <form method="POST" action="/folders/<%= folder.id %>/edit" class="form">
+      <div class="field">
+        <label for="name">Folder name</label>
+        <input id="name" name="name" type="text" required maxlength="80" value="<%= name %>">
+      </div>
+      <p class="actions">
+        <button type="submit">Save name</button>
+        <a href="/folders/<%= folder.id %>">Cancel</a>
+      </p>
+    </form>
+<%- include('partials/bottom') %>

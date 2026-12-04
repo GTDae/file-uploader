@@ -1,0 +1,23 @@
+<%# A table of files. downloadBase lets the share page use its own links. %>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col" class="number">Size</th>
+        <th scope="col">Uploaded</th>
+        <th scope="col"><span class="visually-hidden">Download</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% files.forEach((file) => { %>
+        <tr>
+          <th scope="row"><% if (locals.shareId) { %><%= file.name %><% } else { %><a href="/files/<%= file.id %>"><%= file.name %></a><% } %></th>
+          <td class="number"><%= formatBytes(file.size) %></td>
+          <td><time datetime="<%= file.uploadedAt.toISOString() %>"><%= formatDate(file.uploadedAt) %></time></td>
+          <td><a href="<%= locals.shareId ? '/share/' + shareId + '/files/' + file.id + '/download' : '/files/' + file.id + '/download' %>" aria-label="Download <%= file.name %>">Download</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

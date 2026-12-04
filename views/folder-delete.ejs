@@ -1,0 +1,10 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <p>Delete the folder <strong><%= folder.name %></strong><% if (fileCount > 0) { %> and the <strong><%= fileCount %> <%= fileCount === 1 ? 'file' : 'files' %></strong> in it<% } %>? Any share links for it will stop working. This cannot be undone.</p>
+    <form method="POST" action="/folders/<%= folder.id %>/delete" class="form">
+      <p class="actions">
+        <button type="submit" class="danger">Yes, delete it</button>
+        <a href="/folders/<%= folder.id %>">Cancel</a>
+      </p>
+    </form>
+<%- include('partials/bottom') %>
