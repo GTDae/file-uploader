@@ -1,0 +1,20 @@
+<%- include('partials/top') %>
+    <p class="crumbs"><a href="/folders">My files</a> / <% if (file.folder) { %><a href="/folders/<%= file.folder.id %>"><%= file.folder.name %></a> / <% } %><%= file.name %></p>
+    <h1><%= file.name %></h1>
+    <dl class="details">
+      <dt>Name</dt>
+      <dd><%= file.name %></dd>
+      <dt>Size</dt>
+      <dd><%= formatBytes(file.size) %></dd>
+      <dt>Uploaded</dt>
+      <dd><time datetime="<%= file.uploadedAt.toISOString() %>"><%= formatDate(file.uploadedAt) %></time></dd>
+      <dt>Type</dt>
+      <dd><%= file.mimeType %></dd>
+      <dt>Folder</dt>
+      <dd><% if (file.folder) { %><a href="/folders/<%= file.folder.id %>"><%= file.folder.name %></a><% } else { %>None<% } %></dd>
+    </dl>
+    <div class="actions">
+      <a class="button" href="/files/<%= file.id %>/download">Download</a>
+      <form method="POST" action="/files/<%= file.id %>/delete"><button type="submit" class="danger">Delete file</button></form>
+    </div>
+<%- include('partials/bottom') %>
