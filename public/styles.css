@@ -411,3 +411,9 @@ input[type="file"] {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Keeps the visually hidden column heading inside the scrolling table, so
+   it cannot make the whole page scroll sideways. */
+.table-wrap {
+  position: relative;
+}
