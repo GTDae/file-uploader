@@ -3,6 +3,8 @@
 A small personal file store, built with Express, Prisma and Passport for
 [The Odin Project](https://www.theodinproject.com/lessons/nodejs-file-uploader).
 
+![The My files page with three folders and the upload form](docs/screenshot.jpg)
+
 Sign up, make folders, upload files into them, look at a file's details,
 download it, and share a folder with a link that stops working after a
 number of days.
